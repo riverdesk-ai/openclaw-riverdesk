@@ -1,0 +1,104 @@
+{
+  "id": "riverdesk",
+  "kind": "channel",
+  "channels": ["riverdesk"],
+  "name": "RiverDesk",
+  "description": "RiverDesk in-gateway channel plugin (E2EE dial-out WS to the RiverDesk server).",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {}
+  },
+  "channelConfigs": {
+    "riverdesk": {
+      "schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["serverUrl"],
+        "properties": {
+          "serverUrl": {
+            "type": "string",
+            "description": "RD server /plugin WS endpoint, e.g. wss://api.riverdesk.ai/plugin"
+          },
+          "apiUrl": {
+            "type": "string",
+            "description": "RD server REST base for W11b blob endpoints, e.g. https://api.riverdesk.ai/api"
+          },
+          "pluginToken": {
+            "type": "string",
+            "description": "Per-plugin auth token for the /plugin WS (SecretRef/env recommended)."
+          },
+          "pubkeyId": {
+            "type": "string",
+            "description": "E2EE pubkey id. MUST equal the live connector's id (keypair reuse, DESIGN A.6)."
+          },
+          "keyFile": {
+            "type": "string",
+            "description": "Path to the plugin keypair JSON. New installs: omit to use default (~/.riverdesk/plugin-keypair.json), auto-minted on first boot. Existing installs: MUST point to the live connector's keypair (DESIGN A.6 reuse)."
+          },
+          "stateFile": {
+            "type": "string",
+            "description": "Path to persist the issued pluginToken after pairing. Defaults to keyFile + '.rd-state.json'. chmod 600."
+          },
+          "pairingCode": {
+            "type": "string",
+            "description": "One-time pairing code from the RD web UI. Used only on first boot when no stored token exists; ignored once a token is in stateFile."
+          },
+          "agents": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "RD agentIds this plugin serves (hello.agents[], W6a routing key)."
+          },
+          "agentMap": {
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "description": "RD agentId -> local gateway agent id (W8). e.g. { \"calder\": \"main\" } on .170."
+          },
+          "mediaMaxMb": {
+            "type": "number",
+            "description": "W11b media cap in MB (mirrors channels.telegram.mediaMaxMb). Reserved in W11a."
+          },
+          "stream": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "mode": { "type": "string", "enum": ["typewriter", "off"] },
+              "chunk": { "type": "number" },
+              "delayMs": { "type": "number" }
+            },
+            "description": "Typewriter streaming parity with the connector defaults (chunk 6, delayMs 45)."
+          },
+          "allowFrom": {
+            "type": "array",
+            "items": { "type": ["string", "number"] },
+            "description": "DM allowlist (participant/pubkey ids)."
+          },
+          "agentConcurrency": {
+            "type": "number",
+            "description": "Max concurrent in-process agent turns (default 2)."
+          },
+          "agentQueueMax": {
+            "type": "number",
+            "description": "Max queued agent turns before rejection (default 20)."
+          },
+          "tickMs": {
+            "type": "number",
+            "description": "Reconnect tick interval in ms (default 20000)."
+          },
+          "agentTurnTimeoutSec": {
+            "type": "number",
+            "description": "Max seconds to wait for a single agent turn to complete (default 1800 = 30 min). Increase for long-running DevOps/automation tasks."
+          },
+          "dmSecurity": {
+            "type": "string",
+            "description": "DM policy override for RD accounts (feeds security.dm.resolvePolicy; default 'allowlist' when omitted)."
+          }
+        }
+      },
+      "uiHints": {
+        "pluginToken": { "label": "Plugin token", "sensitive": true },
+        "pairingCode": { "label": "Pairing code", "sensitive": true }
+      }
+    }
+  }
+}

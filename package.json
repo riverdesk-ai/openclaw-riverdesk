@@ -1,0 +1,76 @@
+{
+  "name": "openclaw-riverdesk",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "RiverDesk channel plugin for OpenClaw — connect your OpenClaw agent to the RiverDesk task app over an E2EE dial-out WebSocket. Pair with a one-time code from web.riverdesk.ai.",
+  "license": "MIT",
+  "author": "RiverDesk (https://riverdesk.ai)",
+  "homepage": "https://github.com/riverdesk-ai/openclaw-riverdesk#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/riverdesk-ai/openclaw-riverdesk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/riverdesk-ai/openclaw-riverdesk/issues"
+  },
+  "keywords": [
+    "openclaw",
+    "openclaw-plugin",
+    "plugin",
+    "channel",
+    "riverdesk",
+    "e2ee",
+    "agent",
+    "chat"
+  ],
+  "files": [
+    "dist/",
+    "openclaw.plugin.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "libsodium-wrappers-sumo": "^0.7.16",
+    "ws": "^8.21.0"
+  },
+  "peerDependencies": {
+    "openclaw": ">=2026.6.5"
+  },
+  "openclaw": {
+    "extensions": [
+      "./dist/index.js"
+    ],
+    "setupEntry": "./dist/setup-entry.js",
+    "channel": {
+      "id": "riverdesk",
+      "label": "RiverDesk",
+      "blurb": "Connect OpenClaw to the RiverDesk task app (E2EE, dial-out WS).",
+      "markdownCapable": true
+    },
+    "channelEnvVars": [
+      "RIVERDESK_SERVER",
+      "RIVERDESK_PLUGIN_TOKEN",
+      "RIVERDESK_PLUGIN_KEYFILE",
+      "RIVERDESK_PLUGIN_PUBKEY_ID",
+      "RIVERDESK_PLUGIN_AGENTS",
+      "RIVERDESK_LOCAL_AGENT_MAP"
+    ],
+    "compat": {
+      "pluginApi": ">=2026.6.5",
+      "minGatewayVersion": "2026.6.5"
+    },
+    "build": {
+      "openclawVersion": "2026.7.2-beta.4"
+    }
+  },
+  "scripts": {
+    "build": "node ../../riverdesk-channel/scripts/build-dist.mjs dist",
+    "test": "node --test"
+  }
+}
